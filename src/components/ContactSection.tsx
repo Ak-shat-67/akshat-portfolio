@@ -2,9 +2,10 @@
 
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { Check } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
+import { GlowingEmailBar } from "@/components/GlowingEmailBar";
 import styles from "@/components/StackedContactForm.module.css";
 
 interface FormState {
@@ -21,7 +22,6 @@ export function ContactSection() {
   });
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [time, setTime] = useState("");
 
   useEffect(() => {
@@ -43,16 +43,6 @@ export function ContactSection() {
     const interval = setInterval(updateClock, 1000);
     return () => clearInterval(interval);
   }, []);
-
-  async function handleCopyEmail() {
-    try {
-      await navigator.clipboard.writeText(siteConfig.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -164,34 +154,9 @@ export function ContactSection() {
             </motion.span>
           </h2>
 
-          {/* Direct email copy pill */}
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-5 py-3 font-mono-index text-xs font-medium tracking-wide text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-[#0d0d0d] sm:text-sm"
-            >
-              {siteConfig.email}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              aria-label="Copy email address"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-3 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0d0d0d]"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Copy</span>
-                </>
-              )}
-            </button>
+          {/* Glowing rotating-border email display bar */}
+          <div className="mt-10">
+            <GlowingEmailBar email={siteConfig.email} />
           </div>
 
           {/* Live India clock */}
