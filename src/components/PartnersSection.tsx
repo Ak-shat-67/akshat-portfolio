@@ -1,83 +1,287 @@
 "use client";
 
+import { useState } from "react";
 import { CornerRightDown } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
 interface PartnerLogo {
   name: string;
-  render: () => React.ReactNode;
+  hoverStyle: React.CSSProperties;
+  render: (hovered: boolean) => React.ReactNode;
 }
 
 const partnerLogos: PartnerLogo[] = [
   {
     name: "Next.js",
-    render: () => (
-      <svg viewBox="0 0 140 36" className="h-10 w-auto text-white sm:h-12" fill="currentColor" aria-label="Next.js">
-        <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" strokeWidth="2.5" />
-        <path d="M13 24V12L25 26" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M23 12V19" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-        <text x="42" y="24" fontSize="18" fontWeight="800" letterSpacing="0.04em" fontFamily="sans-serif">NEXT.JS</text>
+    hoverStyle: {
+      borderColor: "rgba(255, 255, 255, 0.7)",
+      backgroundColor: "#141414",
+      boxShadow: "0 0 32px rgba(255, 255, 255, 0.22)",
+    },
+    render: (h) => (
+      <svg
+        viewBox="0 0 140 36"
+        className="h-10 w-auto sm:h-12"
+        aria-label="Next.js"
+      >
+        <circle
+          cx="18"
+          cy="18"
+          r="14"
+          fill={h ? "#FFFFFF" : "none"}
+          stroke="#FFFFFF"
+          strokeWidth="2.5"
+          style={{ transition: "all 260ms ease" }}
+        />
+        <path
+          d="M13 24V12L25 26"
+          fill="none"
+          stroke={h ? "#000000" : "#FFFFFF"}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ transition: "stroke 260ms ease" }}
+        />
+        <path
+          d="M23 12V19"
+          fill="none"
+          stroke={h ? "#000000" : "#FFFFFF"}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          style={{ transition: "stroke 260ms ease" }}
+        />
+        <text
+          x="42"
+          y="24"
+          fontSize="18"
+          fontWeight="800"
+          letterSpacing="0.04em"
+          fontFamily="sans-serif"
+          fill="#FFFFFF"
+        >
+          NEXT.JS
+        </text>
       </svg>
     ),
   },
   {
     name: "OpenAI",
-    render: () => (
-      <svg viewBox="0 0 140 36" className="h-10 w-auto text-white sm:h-12" fill="currentColor" aria-label="OpenAI">
+    hoverStyle: {
+      borderColor: "#10A37F",
+      backgroundColor: "#0a221c",
+      boxShadow: "0 0 32px rgba(16, 163, 127, 0.45)",
+    },
+    render: (h) => (
+      <svg
+        viewBox="0 0 140 36"
+        className="h-10 w-auto sm:h-12"
+        aria-label="OpenAI"
+      >
         <path
           d="M18 6l5 3v6l-5 3-5-3V9l5-3zm8.5 5l5 3v6l-5 3-5-3v-6l5-3zm-17 0l5 3v6l-5 3-5-3v-6l5-3z"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
+          stroke={h ? "#10A37F" : "#FFFFFF"}
+          strokeWidth="2.2"
           strokeLinejoin="round"
+          style={{ transition: "stroke 260ms ease" }}
         />
-        <text x="40" y="24" fontSize="18" fontWeight="800" letterSpacing="0.04em" fontFamily="sans-serif">OPENAI</text>
+        <text
+          x="40"
+          y="24"
+          fontSize="18"
+          fontWeight="800"
+          letterSpacing="0.04em"
+          fontFamily="sans-serif"
+          fill={h ? "#10A37F" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        >
+          OPENAI
+        </text>
       </svg>
     ),
   },
   {
     name: "Framer",
-    render: () => (
-      <svg viewBox="0 0 140 36" className="h-10 w-auto text-white sm:h-12" fill="currentColor" aria-label="Framer">
-        <path d="M8 6h18v9H17L8 6zm0 9h9l9 9H8v-9zm0 9h9v9l-9-9z" />
-        <text x="36" y="24" fontSize="18" fontWeight="800" letterSpacing="0.04em" fontFamily="sans-serif">FRAMER</text>
+    hoverStyle: {
+      borderColor: "#0099FF",
+      backgroundColor: "#061b30",
+      boxShadow: "0 0 32px rgba(0, 153, 255, 0.45)",
+    },
+    render: (h) => (
+      <svg
+        viewBox="0 0 140 36"
+        className="h-10 w-auto sm:h-12"
+        aria-label="Framer"
+      >
+        <path
+          d="M8 6h18v9H17L8 6z"
+          fill={h ? "#00AAFF" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        />
+        <path
+          d="M8 15h9l9 9H8v-9z"
+          fill={h ? "#0077FF" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        />
+        <path
+          d="M8 24h9v9l-9-9z"
+          fill={h ? "#0055FF" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        />
+        <text
+          x="36"
+          y="24"
+          fontSize="18"
+          fontWeight="800"
+          letterSpacing="0.04em"
+          fontFamily="sans-serif"
+          fill={h ? "#00AAFF" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        >
+          FRAMER
+        </text>
       </svg>
     ),
   },
   {
     name: "Tailwind",
-    render: () => (
-      <svg viewBox="0 0 156 36" className="h-10 w-auto text-white sm:h-12" fill="currentColor" aria-label="Tailwind">
-        <path d="M18 11c-4.5 0-7.3 2.2-8.4 6.6 1.7-2.2 3.6-3 5.9-2.5 1.3.3 2.2 1.2 3.2 2.2 1.6 1.6 3.5 3.5 7.5 3.5 4.5 0 7.3-2.2 8.4-6.6-1.7 2.2-3.6 3-5.9 2.5-1.3-.3-2.2-1.2-3.2-2.2-1.6-1.6-3.5-3.5-7.5-3.5z" />
-        <text x="42" y="24" fontSize="17" fontWeight="800" letterSpacing="0.05em" fontFamily="sans-serif">TAILWIND</text>
+    hoverStyle: {
+      borderColor: "#38BDF8",
+      backgroundColor: "#07202e",
+      boxShadow: "0 0 32px rgba(56, 189, 248, 0.45)",
+    },
+    render: (h) => (
+      <svg
+        viewBox="0 0 156 36"
+        className="h-10 w-auto sm:h-12"
+        aria-label="Tailwind"
+      >
+        <path
+          d="M18 11c-4.5 0-7.3 2.2-8.4 6.6 1.7-2.2 3.6-3 5.9-2.5 1.3.3 2.2 1.2 3.2 2.2 1.6 1.6 3.5 3.5 7.5 3.5 4.5 0 7.3-2.2 8.4-6.6-1.7 2.2-3.6 3-5.9 2.5-1.3-.3-2.2-1.2-3.2-2.2-1.6-1.6-3.5-3.5-7.5-3.5z"
+          fill={h ? "#38BDF8" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        />
+        <text
+          x="42"
+          y="24"
+          fontSize="17"
+          fontWeight="800"
+          letterSpacing="0.05em"
+          fontFamily="sans-serif"
+          fill={h ? "#38BDF8" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        >
+          TAILWIND
+        </text>
       </svg>
     ),
   },
   {
     name: "Figma",
-    render: () => (
-      <svg viewBox="0 0 128 36" className="h-10 w-auto text-white sm:h-12" fill="currentColor" aria-label="Figma">
-        <circle cx="15" cy="11" r="4.5" />
-        <circle cx="24" cy="11" r="4.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
-        <circle cx="15" cy="20" r="4.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
-        <circle cx="24" cy="20" r="4.5" />
-        <circle cx="15" cy="29" r="4.5" />
-        <text x="38" y="24" fontSize="18" fontWeight="800" letterSpacing="0.05em" fontFamily="sans-serif">FIGMA</text>
+    hoverStyle: {
+      borderColor: "#A259FF",
+      backgroundColor: "#1d122b",
+      boxShadow: "0 0 32px rgba(162, 89, 255, 0.42)",
+    },
+    render: (h) => (
+      <svg
+        viewBox="0 0 128 36"
+        className="h-10 w-auto sm:h-12"
+        aria-label="Figma"
+      >
+        <circle
+          cx="15"
+          cy="11"
+          r="4.5"
+          fill={h ? "#F24E1E" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        />
+        <circle
+          cx="24"
+          cy="11"
+          r="4.5"
+          fill={h ? "#FF7262" : "none"}
+          stroke={h ? "#FF7262" : "#FFFFFF"}
+          strokeWidth="2.2"
+          style={{ transition: "all 260ms ease" }}
+        />
+        <circle
+          cx="15"
+          cy="20"
+          r="4.5"
+          fill={h ? "#A259FF" : "none"}
+          stroke={h ? "#A259FF" : "#FFFFFF"}
+          strokeWidth="2.2"
+          style={{ transition: "all 260ms ease" }}
+        />
+        <circle
+          cx="24"
+          cy="20"
+          r="4.5"
+          fill={h ? "#1ABCFE" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        />
+        <circle
+          cx="15"
+          cy="29"
+          r="4.5"
+          fill={h ? "#0ACF83" : "#FFFFFF"}
+          style={{ transition: "fill 260ms ease" }}
+        />
+        <text
+          x="38"
+          y="24"
+          fontSize="18"
+          fontWeight="800"
+          letterSpacing="0.05em"
+          fontFamily="sans-serif"
+          fill="#FFFFFF"
+        >
+          FIGMA
+        </text>
       </svg>
     ),
   },
   {
     name: "Vercel",
-    render: () => (
-      <svg viewBox="0 0 132 36" className="h-10 w-auto text-white sm:h-12" fill="currentColor" aria-label="Vercel">
-        <polygon points="18,7 31,29 5,29" />
-        <text x="40" y="24" fontSize="18" fontWeight="800" letterSpacing="0.06em" fontFamily="sans-serif">VERCEL</text>
+    hoverStyle: {
+      borderColor: "rgba(255, 255, 255, 0.85)",
+      backgroundColor: "#0a0a0a",
+      boxShadow: "0 0 32px rgba(255, 255, 255, 0.28)",
+    },
+    render: (h) => (
+      <svg
+        viewBox="0 0 132 36"
+        className="h-10 w-auto sm:h-12"
+        aria-label="Vercel"
+      >
+        <polygon
+          points="18,7 31,29 5,29"
+          fill="#FFFFFF"
+          style={{
+            filter: h ? "drop-shadow(0 0 8px rgba(255,255,255,0.85))" : "none",
+            transition: "filter 260ms ease",
+          }}
+        />
+        <text
+          x="40"
+          y="24"
+          fontSize="18"
+          fontWeight="800"
+          letterSpacing="0.06em"
+          fontFamily="sans-serif"
+          fill="#FFFFFF"
+        >
+          VERCEL
+        </text>
       </svg>
     ),
   },
 ];
 
 export function PartnersSection() {
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
   return (
     <section
       id="partners"
@@ -113,19 +317,32 @@ export function PartnersSection() {
         />
       </Reveal>
 
-      {/* Seamless infinite marquee carousel with faded left & right edges */}
+      {/* Seamless infinite marquee carousel — explicit React hover state for 100% reliable brand colors */}
       <div className="partners-mask w-full overflow-hidden">
         <div className="animate-partners-marquee gap-4 px-2">
-          {[...partnerLogos, ...partnerLogos].map((partner, idx) => (
-            <div
-              key={`${partner.name}-${idx}`}
-              className="group flex h-[148px] w-[240px] shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-[#1a1a1a] transition-colors duration-300 hover:border-white/20 hover:bg-[#222222] sm:h-[172px] sm:w-[290px]"
-            >
-              <div className="opacity-90 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100">
-                {partner.render()}
+          {[...partnerLogos, ...partnerLogos].map((partner, idx) => {
+            const isHovered = hoveredIdx === idx;
+
+            return (
+              <div
+                key={`${partner.name}-${idx}`}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onMouseLeave={() => setHoveredIdx(null)}
+                style={isHovered ? partner.hoverStyle : undefined}
+                className="flex h-[148px] w-[240px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/[0.06] bg-[#1a1a1a] transition-all duration-300 sm:h-[172px] sm:w-[290px]"
+              >
+                <div
+                  className="transition-transform duration-300"
+                  style={{
+                    transform: isHovered ? "scale(1.08)" : "scale(1)",
+                    opacity: isHovered ? 1 : 0.9,
+                  }}
+                >
+                  {partner.render(isHovered)}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
