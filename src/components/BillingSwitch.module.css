@@ -1,0 +1,62 @@
+/* From Uiverse.io by Shoh2008 — https://uiverse.io/Shoh2008/brown-bulldog-12 */
+
+.wrapper {
+  --size: 58px;
+  --accent-fill: #ff5500;
+  --track-dark: #1c1c1c;
+  --stroke: rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+}
+
+.input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--size);
+  height: calc(var(--size) / 2);
+  background-color: var(--track-dark);
+  border: 2px solid var(--stroke);
+  border-radius: 30px 100px 100px 100px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  margin: 0;
+}
+
+.input::before {
+  content: "";
+  position: absolute;
+  width: calc(var(--size) / 2);
+  height: calc(var(--size) / 2);
+  left: -1px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.72);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px 100px 100px 100px;
+  background-color: var(--accent-fill);
+  box-sizing: border-box;
+  box-shadow: 0 0 12px rgba(255, 85, 0, 0.55);
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.input:checked {
+  background-color: var(--accent-fill);
+  border-color: rgba(255, 130, 50, 0.85);
+  box-shadow: 0 0 22px rgba(255, 85, 0, 0.45);
+  border-radius: 100px 100px 30px 100px;
+}
+
+.input:checked::before {
+  left: calc(50% - 1px);
+  background-color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  border-radius: 100px 100px 30px 100px;
+}
+
+.input:focus-visible {
+  outline: 2px solid #ff5500;
+  outline-offset: 3px;
+}

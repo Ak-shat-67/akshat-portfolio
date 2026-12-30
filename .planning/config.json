@@ -1,0 +1,18 @@
+{
+  "project_name": "akshat-pradhan-portfolio",
+  "version": "1.0.0",
+  "mode": "interactive",
+  "workflow": {
+    "research": false,
+    "plan_check": true,
+    "verifier": true
+  },
+  "stack": {
+    "framework": "nextjs",
+    "language": "typescript",
+    "styling": "tailwind",
+    "motion": "framer-motion"
+  },
+  "theme": "dark-minimal-editorial",
+  "reference_url": "https://portvio.framer.website/"
+}
