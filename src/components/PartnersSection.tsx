@@ -6,18 +6,14 @@ import { Reveal } from "@/components/Reveal";
 
 interface PartnerLogo {
   name: string;
-  hoverStyle: React.CSSProperties;
+  hoverGlow: string;
   render: (hovered: boolean) => React.ReactNode;
 }
 
 const partnerLogos: PartnerLogo[] = [
   {
     name: "Next.js",
-    hoverStyle: {
-      borderColor: "rgba(255, 255, 255, 0.7)",
-      backgroundColor: "#141414",
-      boxShadow: "0 0 32px rgba(255, 255, 255, 0.22)",
-    },
+    hoverGlow: "drop-shadow(0 0 18px rgba(255, 255, 255, 0.45))",
     render: (h) => (
       <svg
         viewBox="0 0 140 36"
@@ -36,7 +32,7 @@ const partnerLogos: PartnerLogo[] = [
         <path
           d="M13 24V12L25 26"
           fill="none"
-          stroke={h ? "#000000" : "#FFFFFF"}
+          stroke={h ? "#0d0d0d" : "#FFFFFF"}
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -45,7 +41,7 @@ const partnerLogos: PartnerLogo[] = [
         <path
           d="M23 12V19"
           fill="none"
-          stroke={h ? "#000000" : "#FFFFFF"}
+          stroke={h ? "#0d0d0d" : "#FFFFFF"}
           strokeWidth="2.5"
           strokeLinecap="round"
           style={{ transition: "stroke 260ms ease" }}
@@ -66,11 +62,7 @@ const partnerLogos: PartnerLogo[] = [
   },
   {
     name: "OpenAI",
-    hoverStyle: {
-      borderColor: "#10A37F",
-      backgroundColor: "#0a221c",
-      boxShadow: "0 0 32px rgba(16, 163, 127, 0.45)",
-    },
+    hoverGlow: "drop-shadow(0 0 18px rgba(16, 163, 127, 0.65))",
     render: (h) => (
       <svg
         viewBox="0 0 140 36"
@@ -102,11 +94,7 @@ const partnerLogos: PartnerLogo[] = [
   },
   {
     name: "Framer",
-    hoverStyle: {
-      borderColor: "#0099FF",
-      backgroundColor: "#061b30",
-      boxShadow: "0 0 32px rgba(0, 153, 255, 0.45)",
-    },
+    hoverGlow: "drop-shadow(0 0 18px rgba(0, 153, 255, 0.65))",
     render: (h) => (
       <svg
         viewBox="0 0 140 36"
@@ -145,11 +133,7 @@ const partnerLogos: PartnerLogo[] = [
   },
   {
     name: "Tailwind",
-    hoverStyle: {
-      borderColor: "#38BDF8",
-      backgroundColor: "#07202e",
-      boxShadow: "0 0 32px rgba(56, 189, 248, 0.45)",
-    },
+    hoverGlow: "drop-shadow(0 0 18px rgba(56, 189, 248, 0.65))",
     render: (h) => (
       <svg
         viewBox="0 0 156 36"
@@ -178,11 +162,7 @@ const partnerLogos: PartnerLogo[] = [
   },
   {
     name: "Figma",
-    hoverStyle: {
-      borderColor: "#A259FF",
-      backgroundColor: "#1d122b",
-      boxShadow: "0 0 32px rgba(162, 89, 255, 0.42)",
-    },
+    hoverGlow: "drop-shadow(0 0 18px rgba(162, 89, 255, 0.55))",
     render: (h) => (
       <svg
         viewBox="0 0 128 36"
@@ -244,25 +224,14 @@ const partnerLogos: PartnerLogo[] = [
   },
   {
     name: "Vercel",
-    hoverStyle: {
-      borderColor: "rgba(255, 255, 255, 0.85)",
-      backgroundColor: "#0a0a0a",
-      boxShadow: "0 0 32px rgba(255, 255, 255, 0.28)",
-    },
-    render: (h) => (
+    hoverGlow: "drop-shadow(0 0 18px rgba(255, 255, 255, 0.6))",
+    render: () => (
       <svg
         viewBox="0 0 132 36"
         className="h-10 w-auto sm:h-12"
         aria-label="Vercel"
       >
-        <polygon
-          points="18,7 31,29 5,29"
-          fill="#FFFFFF"
-          style={{
-            filter: h ? "drop-shadow(0 0 8px rgba(255,255,255,0.85))" : "none",
-            transition: "filter 260ms ease",
-          }}
-        />
+        <polygon points="18,7 31,29 5,29" fill="#FFFFFF" />
         <text
           x="40"
           y="24"
@@ -288,8 +257,8 @@ export function PartnersSection() {
       className="overflow-hidden bg-[#0d0d0d] py-16 lg:py-24"
       aria-label="Tools and AI Stack"
     >
-      {/* Top header row matching Portvio Valuable Partners */}
-      <Reveal className="mx-auto mb-10 flex max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      {/* Top header row */}
+      <Reveal className="mx-auto mb-12 flex max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
         <div className="inline-flex items-center gap-2.5 text-sm font-semibold text-white sm:text-base">
           <svg
             width="16"
@@ -317,9 +286,9 @@ export function PartnersSection() {
         />
       </Reveal>
 
-      {/* Seamless infinite marquee carousel — explicit React hover state for 100% reliable brand colors */}
-      <div className="partners-mask w-full overflow-hidden">
-        <div className="animate-partners-marquee gap-4 px-2">
+      {/* Clean borderless infinite marquee — no box cards behind logos */}
+      <div className="partners-mask w-full overflow-hidden py-6">
+        <div className="animate-partners-marquee items-center gap-16 px-8 sm:gap-24">
           {[...partnerLogos, ...partnerLogos].map((partner, idx) => {
             const isHovered = hoveredIdx === idx;
 
@@ -328,18 +297,14 @@ export function PartnersSection() {
                 key={`${partner.name}-${idx}`}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
-                style={isHovered ? partner.hoverStyle : undefined}
-                className="flex h-[148px] w-[240px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/[0.06] bg-[#1a1a1a] transition-all duration-300 sm:h-[172px] sm:w-[290px]"
+                className="flex shrink-0 cursor-pointer items-center justify-center transition-all duration-300"
+                style={{
+                  transform: isHovered ? "scale(1.1)" : "scale(1)",
+                  opacity: isHovered ? 1 : 0.72,
+                  filter: isHovered ? partner.hoverGlow : "none",
+                }}
               >
-                <div
-                  className="transition-transform duration-300"
-                  style={{
-                    transform: isHovered ? "scale(1.08)" : "scale(1)",
-                    opacity: isHovered ? 1 : 0.9,
-                  }}
-                >
-                  {partner.render(isHovered)}
-                </div>
+                {partner.render(isHovered)}
               </div>
             );
           })}

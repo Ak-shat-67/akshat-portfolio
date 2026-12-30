@@ -9,7 +9,7 @@ interface ProcessCardData {
   description: string;
   image: string;
   imageAlt: string;
-  staggerOffset: string;
+  initialStepY: number;
   effectType: "orbit" | "float-tilt" | "cube-pulse" | "launch-bob";
 }
 
@@ -21,7 +21,7 @@ const processSteps: ProcessCardData[] = [
       "My approach begins with understanding your objectives, identifying your target audience, and mapping where AI adds real value.",
     image: "/images/process-01.jpg",
     imageAlt: "3D obsidian rings framing a glowing orange spark node",
-    staggerOffset: "lg:mt-0",
+    initialStepY: 0,
     effectType: "orbit",
   },
   {
@@ -31,7 +31,7 @@ const processSteps: ProcessCardData[] = [
       "Shaping clean editorial layouts, bold typography, and intuitive flows so every screen feels intentional and effortless.",
     image: "/images/process-02.jpg",
     imageAlt: "3D floating smoked-glass wireframe UI layout planes",
-    staggerOffset: "lg:mt-14",
+    initialStepY: 70,
     effectType: "float-tilt",
   },
   {
@@ -41,7 +41,7 @@ const processSteps: ProcessCardData[] = [
       "Engineering fast, responsive websites with Next.js, Framer Motion, and reliable AI workflows built for real users.",
     image: "/images/process-03.jpg",
     imageAlt: "3D beveled obsidian glass cube with glowing orange neural core",
-    staggerOffset: "lg:mt-28",
+    initialStepY: 140,
     effectType: "cube-pulse",
   },
   {
@@ -51,7 +51,7 @@ const processSteps: ProcessCardData[] = [
       "Testing across every breakpoint, deploying cleanly, and refining the experience based on real feedback and performance.",
     image: "/images/process-04.jpg",
     imageAlt: "3D aerodynamic black glass monolith with orange energy ring",
-    staggerOffset: "lg:mt-40",
+    initialStepY: 210,
     effectType: "launch-bob",
   },
 ];
@@ -165,13 +165,28 @@ function ProcessCard({
   hoveredIndex: number | null;
   setHoveredIndex: (idx: number | null) => void;
 }) {
-  const start = index * 0.18;
-  const end = Math.min(start + 0.28, 0.92);
-
-  const opacity = useTransform(smoothProgress, [start, end], [0, 1]);
-  const y = useTransform(smoothProgress, [start, end], [72, 0]);
-  const scale = useTransform(smoothProgress, [start, end], [0.94, 1]);
-  const barScaleX = useTransform(smoothProgress, [start, end], [0, 1]);
+  // Cards begin stepped down (0, 70, 140, 210px) and gradually glide UP
+  // to sit 100% level and equal (y = 0) by 80% scroll progress.
+  const y = useTransform(
+    smoothProgress,
+    [0, 0.8],
+    [step.initialStepY, 0]
+  );
+  const opacity = useTransform(
+    smoothProgress,
+    [0, 0.14 + index * 0.1],
+    [0.25, 1]
+  );
+  const scale = useTransform(
+    smoothProgress,
+    [0, 0.78],
+    [0.95, 1]
+  );
+  const barScaleX = useTransform(
+    smoothProgress,
+    [index * 0.12, 0.8],
+    [0.15, 1]
+  );
 
   const isHovered = hoveredIndex === index;
   const isDimmed = hoveredIndex !== null && hoveredIndex !== index;
@@ -179,7 +194,7 @@ function ProcessCard({
   return (
     <motion.div
       style={{ opacity, y, scale }}
-      className={`will-change-transform ${step.staggerOffset} ${
+      className={`h-full will-change-transform ${
         isHovered ? "relative z-20" : "relative z-10"
       }`}
     >
@@ -279,8 +294,8 @@ export function ProcessSection() {
           </h2>
         </div>
 
-        {/* Desktop */}
-        <div className="hidden items-start gap-5 lg:grid lg:grid-cols-4">
+        {/* Desktop: starts stepped down, glides gradually to perfectly equal row */}
+        <div className="hidden items-stretch gap-5 lg:grid lg:grid-cols-4">
           {processSteps.map((step, idx) => (
             <ProcessCard
               key={step.index}
